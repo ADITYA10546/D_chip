@@ -95,7 +95,11 @@ module dc_rc_capture (
     wire       ppm_accept = ppm_edge & plaus[0] & (ppm_idx < 3'd5);
 
     reg [4:0] accept;     // one bit per channel: store a new width this clock
-    integer k;
+    // Each always block gets its own loop variable: sharing one integer between
+    // a combinational and a clocked block gives it two drivers, which the
+    // LibreLane synthesis check rejects.
+    integer k;      // combinational loop below
+    integer j;      // clocked loop
     always @(*) begin
         for (k = 0; k < 5; k = k + 1) begin
             if (ppm_mode) accept[k] = ppm_accept && (ppm_idx == k[2:0]);
@@ -112,11 +116,11 @@ module dc_rc_capture (
             age      <= 8'hFF;        // "lost" until the first good pulse
             fresh    <= 5'd0;
             ppm_idx  <= 3'd7;
-            for (k = 0; k < 5; k = k + 1) width[k] <= 11'd0;
+            for (j = 0; j < 5; j = j + 1) width[j] <= 11'd0;
         end else begin
             // store accepted widths (PPM always measures with counter 0)
-            for (k = 0; k < 5; k = k + 1)
-                if (accept[k]) width[k] <= ppm_mode ? cnt[0] : cnt[k];
+            for (j = 0; j < 5; j = j + 1)
+                if (accept[j]) width[j] <= ppm_mode ? cnt[0] : cnt[j];
 
             // PPM channel pointer
             if (ppm_sync)                     ppm_idx <= 3'd0;
