@@ -1,0 +1,52 @@
+{
+  "//": "LibreLane configuration for D_chip on Tiny Tapeout (sky130).",
+  "//": "Starting point: the Tiny Tapeout template merged with the settings the TinyQV",
+  "//": "SoC (TinyTapeout/ttsky25a-tinyQV) uses, because the same CPU and QSPI timing",
+  "//": "paths are in here. Only the placement density differs.",
+
+  "PL_TARGET_DENSITY_PCT": 60,
+
+  "//": "64 MHz is 15.6 ns; TinyQV is constrained a little tighter for margin.",
+  "CLOCK_PERIOD": 14.8,
+
+  "PL_RESIZER_HOLD_SLACK_MARGIN": 0.15,
+  "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.1,
+  "PL_RESIZER_SETUP_SLACK_MARGIN": 0.17,
+  "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.12,
+
+  "RUN_LINTER": 1,
+  "LINTER_INCLUDE_PDK_MODELS": 1,
+
+  "SYNTH_STRATEGY": "AREA 0",
+  "USE_LIGHTER": 0,
+
+  "FALLBACK_SDC_FILE": "src/base.sdc",
+
+  "DESIGN_REPAIR_MAX_SLEW_PCT": 25,
+  "RUN_HEURISTIC_DIODE_INSERTION": 1,
+  "RUN_ANTENNA_REPAIR": 1,
+  "HEURISTIC_ANTENNA_THRESHOLD": 200,
+  "GRT_ANTENNA_ITERS": 5,
+  "GRT_ANTENNA_MARGIN": 20,
+
+  "CLOCK_PORT": "clk",
+
+  "//": "!!! Everything below is fixed by Tiny Tapeout - do not change !!!",
+  "RUN_KLAYOUT_XOR": 0,
+  "RUN_KLAYOUT_DRC": 0,
+  "DESIGN_REPAIR_BUFFER_OUTPUT_PORTS": 0,
+  "TOP_MARGIN_MULT": 1,
+  "BOTTOM_MARGIN_MULT": 1,
+  "LEFT_MARGIN_MULT": 6,
+  "RIGHT_MARGIN_MULT": 6,
+  "FP_SIZING": "absolute",
+  "GRT_ALLOW_CONGESTION": 1,
+  "FP_IO_HLENGTH": 2,
+  "FP_IO_VLENGTH": 2,
+  "FP_PDN_VPITCH": 38.87,
+  "RUN_CTS": 1,
+  "FP_PDN_MULTILAYER": 0,
+  "RT_MAX_LAYER": "met4",
+  "MAGIC_DEF_LABELS": 0,
+  "MAGIC_WRITE_LEF_PINONLY": 1
+}

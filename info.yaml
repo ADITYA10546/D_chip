@@ -1,0 +1,72 @@
+# Tiny Tapeout project information
+project:
+  title:        "D_chip - RISC-V quadcopter flight controller"      # Project title
+  author:       "Aditya Vardhan"      # Your name
+  discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
+  description:  "RISC-V SoC that flies a quadcopter: 4 ESC outputs, RC receiver capture, hardware-timed MPU6050 sampling, hardware motor-kill watchdog"      # One line description of what your project does
+  language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
+  clock_hz:     64000000       # Clock frequency in Hz (or 0 if not applicable)
+
+  # How many tiles your design occupies? A single tile is about 167x108 uM.
+  tiles: "4x2"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 6x2 or 8x2
+
+  # Your top module name must start with "tt_um_". Make it unique by including your github username:
+  top_module:  "tt_um_aditya_dchip"
+
+  # List your project's source files here.
+  # Source files must be in ./src and you must list each source file separately, one per line.
+  # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
+  source_files:
+    - "tt_um_aditya_dchip.v"
+    - "dc_timebase.v"
+    - "dc_esc_pwm.v"
+    - "dc_failsafe.v"
+    - "dc_rc_capture.v"
+    - "dc_i2c_imu.v"
+    - "dc_uart.v"
+    - "tinyQV/tinyqv.v"
+    - "tinyQV/cpu.v"
+    - "tinyQV/core.v"
+    - "tinyQV/alu.v"
+    - "tinyQV/decode.v"
+    - "tinyQV/counter.v"
+    - "tinyQV/register.v"
+    - "tinyQV/mem_ctrl.v"
+    - "tinyQV/qspi_ctrl.v"
+    - "tinyQV/time.v"
+
+# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
+# This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
+pinout:
+  # Inputs
+  ui[0]: "RC ch1 roll (or PPM in)"
+  ui[1]: "RC ch2 pitch"
+  ui[2]: "RC ch3 throttle"
+  ui[3]: "RC ch4 yaw"
+  ui[4]: "RC ch5 arm switch"
+  ui[5]: "I2C SDA in"
+  ui[6]: "spare input"
+  ui[7]: "UART RX"
+
+  # Outputs
+  uo[0]: "UART TX"
+  uo[1]: "ESC motor 1 (front right)"
+  uo[2]: "ESC motor 2 (rear right)"
+  uo[3]: "ESC motor 3 (rear left)"
+  uo[4]: "ESC motor 4 (front left)"
+  uo[5]: "I2C SCL"
+  uo[6]: "I2C SDA out (through diode)"
+  uo[7]: "Status LED"
+
+  # Bidirectional pins
+  uio[0]: "QSPI flash CS"
+  uio[1]: "QSPI SD0"
+  uio[2]: "QSPI SD1"
+  uio[3]: "QSPI SCK"
+  uio[4]: "QSPI SD2"
+  uio[5]: "QSPI SD3"
+  uio[6]: "QSPI RAM A CS"
+  uio[7]: "QSPI RAM B CS (unused)"
+
+# Do not change!
+yaml_version: 6

@@ -1,0 +1,29 @@
+# Quick area / cell-count estimate on SkyWater 130 nm (sky130_fd_sc_hd).
+# This is NOT the tape-out flow (Tiny Tapeout's GitHub action runs LibreLane);
+# it only answers "how big is it?" in a minute.
+#
+#   yosys -D LIB=/path/to/sky130_fd_sc_hd__tt_025C_1v80.lib -s flow/synth.ys   (run from the repo root)
+
+read_liberty -lib flow/sky130_fd_sc_hd__tt_025C_1v80.lib
+
+read_verilog -D SCL_sky130_fd_sc_hd -I src src/tt_um_aditya_dchip.v
+read_verilog -D SCL_sky130_fd_sc_hd src/dc_timebase.v src/dc_esc_pwm.v src/dc_failsafe.v
+read_verilog -D SCL_sky130_fd_sc_hd src/dc_rc_capture.v src/dc_uart.v src/dc_i2c_imu.v
+read_verilog -D SCL_sky130_fd_sc_hd src/tinyQV/tinyqv.v src/tinyQV/cpu.v src/tinyQV/core.v
+read_verilog -D SCL_sky130_fd_sc_hd src/tinyQV/alu.v src/tinyQV/decode.v src/tinyQV/counter.v
+read_verilog -D SCL_sky130_fd_sc_hd src/tinyQV/register.v src/tinyQV/mem_ctrl.v src/tinyQV/qspi_ctrl.v
+read_verilog -D SCL_sky130_fd_sc_hd src/tinyQV/time.v
+
+hierarchy -check -top tt_um_aditya_dchip
+tee -o build/synth_hier.rpt stat
+
+synth -top tt_um_aditya_dchip
+dfflibmap -liberty flow/sky130_fd_sc_hd__tt_025C_1v80.lib
+abc -liberty flow/sky130_fd_sc_hd__tt_025C_1v80.lib
+opt_clean -purge
+
+tee -o build/synth_by_module.rpt stat -liberty flow/sky130_fd_sc_hd__tt_025C_1v80.lib
+flatten
+opt_clean -purge
+tee -o build/synth_flat.rpt stat -liberty flow/sky130_fd_sc_hd__tt_025C_1v80.lib
+write_verilog -noattr build/dchip_synth.v

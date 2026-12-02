@@ -1,0 +1,74 @@
+== tb_soc: firmware fw/dchip_fw_sim.hex ==
+[   0.354 ms] uart: 
+[   2.323 ms] uart: D_chip v1 id 44433031
+[  33.924 ms] uart: imu id 68
+[  34.303 ms] uart: cal
+[ 111.157 ms] uart: ready
+[ 111.200 ms]   ok  : firmware boots, finds the IMU, calibrates and reports ready
+[ 111.200 ms]   ok  : WHO_AM_I read over I2C = 0x68
+[ 111.200 ms]   ok  : no self-test fault (chip ID, multiplier)
+[ 111.200 ms]   ok  : MPU6050 configured: awake, +-500 deg/s, +-8 g
+[ 121.200 ms]   ok  : disarmed: ESCs get 1000 us (stop) pulses
+[ 121.200 ms]   ok  : hardware not armed after boot
+[ 130.986 ms] uart: ARM
+[ 131.000 ms]   ok  : arm switch + low throttle -> ARM
+[ 141.000 ms]   ok  : armed at zero throttle: motors idle at 1100 us
+[ 141.000 ms]        before: roll  15.00  pitch -10.00 deg | rates    0.0    0.0    0.0 deg/s | motors 1100 1100 1100 1100 us
+[ 391.000 ms]        t+0.25s: roll   2.74  pitch  -1.90 deg | rates  -51.0   34.3   -0.0 deg/s | motors 1489 1453 1511 1547 us
+[ 641.000 ms]        t+0.50s: roll   1.65  pitch  -0.99 deg | rates   14.9   -9.3   -0.0 deg/s | motors 1504 1516 1496 1484 us
+[1041.000 ms]        t+0.90s: roll   0.00  pitch   0.09 deg | rates   -1.6    1.1   -0.0 deg/s | motors 1499 1495 1501 1505 us
+[1041.000 ms]   ok  : self-levels from 15/-10 deg to within 2 deg in 0.9 s
+[1041.000 ms]   ok  : rotation has settled (< 10 deg/s)
+[1041.000 ms]   ok  : average motor command follows the throttle stick (1500 us)
+[1841.000 ms]        roll stick +200us: roll  11.68  pitch   0.01 deg | rates    8.2   -0.0   -0.0 deg/s | motors 1504 1504 1496 1496 us
+[1841.000 ms]   ok  : roll stick right: settles near +12 deg
+[1841.000 ms]   ok  : pitch stays level while rolling
+[2641.000 ms]        pitch stick -200us: roll   0.44  pitch -11.51 deg | rates   -8.7   -8.2   -0.0 deg/s | motors 1494 1500 1506 1500 us
+[2641.000 ms]   ok  : pitch stick back: settles near -12 deg
+[2641.000 ms]   ok  : roll returns to level
+[4041.000 ms]        after gust: roll   0.07  pitch   0.01 deg | rates   -4.4    1.2   -0.0 deg/s | motors 1499 1497 1499 1501 us
+[4041.000 ms]        gust pushed roll to 2.2 deg at most
+[4041.000 ms]   ok  : gust: excursion stays below 20 deg
+[4041.000 ms]   ok  : gust: back to level within 0.7 s
+[4641.000 ms]        yaw stick +200us: roll  -0.03  pitch   0.03 deg | rates   -0.6    0.1  -92.5 deg/s | motors 1520 1480 1518 1482 us
+[4641.000 ms]   ok  : yaw stick right: turns right at about 79 deg/s
+[4641.000 ms]   ok  : stays level while yawing
+[4941.979 ms] uart: ok
+[4942.069 ms]   ok  : UART gain command accepted in flight
+[4946.298 ms] uart: gains 0127 0515 0190 7090 0fa2 00c8
+[4946.360 ms]   ok  : UART gain dump answered
+[4947.436 ms] uart: err
+[4967.029 ms]   ok  : malformed command rejected
+[4967.029 ms]        1986 control frames; worst-case compute finishes 692 us after frame start (budget 2500 us)
+[4967.029 ms]   ok  : no sensor sample was ever missed (loop always finished in time)
+[4967.029 ms]   ok  : control computation has > 20% timing margin
+[4967.029 ms]   ok  : telemetry stream decoded
+[4967.029 ms]   ok  : I2C protocol clean for the whole flight
+[4986.423 ms] uart: IMU FAULT
+[4986.429 ms]   ok  : IMU stops answering -> firmware reports IMU FAULT
+[4987.085 ms] uart: DISARM
+[4996.429 ms]   ok  : IMU fault: disarmed, motors stopped
+[5096.429 ms]   ok  : no automatic re-arm while the switch is still on
+[5161.308 ms] uart: ARM
+[5161.329 ms]   ok  : re-armed after cycling the switch
+[5861.329 ms]        flying again: roll   1.82  pitch  -1.26 deg | rates   -1.6    0.7   -0.0 deg/s | motors 1398 1400 1402 1400 us
+[5861.329 ms]   ok  : level again after re-arm
+[5961.968 ms] uart: FAILSAFE
+[5962.029 ms]   ok  : radio silent for 100 ms -> FAILSAFE
+[6262.029 ms]        failsafe descent: roll   1.31  pitch  -0.86 deg | rates   -1.0    0.7   -0.0 deg/s | motors 1281 1279 1281 1283 us
+[6262.029 ms]   ok  : failsafe: throttle ramping down, still stabilising
+[6262.029 ms]   ok  : failsafe: held level
+[6711.682 ms] uart: DISARM
+[6721.729 ms]   ok  : failsafe ends with motors stopped
+[6871.729 ms]   ok  : link returns with switch on: stays disarmed
+[6946.422 ms] uart: ARM
+[7146.429 ms]   ok  : flying at 1600 us before the crash
+[7181.429 ms]   ok  : watchdog tripped within 35 ms of the CPU dying
+[7181.429 ms]   ok  : hardware forced all four motors to 1000 us
+[7281.429 ms]   ok  : motors stay stopped; ESC pulses keep coming so ESCs stay calm
+== 40 checks, 0 errors, 102 uart lines, 87 telemetry frames ==
+PASS tb_soc
+- test/tb_soc.sv:479: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 7s; walltime 393.472 s; speed 18.668 ms/s
+- Verilator: cpu 390.055 s on 1 threads; allocated 7 MB
