@@ -1,4 +1,5 @@
-# Timing constraints for D_chip. Taken unchanged from the TinyQV SoC
+# Timing constraints for D_chip. Taken from the TinyQV SoC (only the
+# user-peripheral include at the end removed)
 # (TinyTapeout/ttsky25a-tinyQV src/base.sdc, Copyright (c) Michael Bell, Apache-2.0):
 # the QSPI memory interface is the timing-critical part and these are the
 # constraints that are proven with the Tiny Tapeout mux and the QSPI Pmod.
@@ -35,5 +36,5 @@ set_output_delay -clock [get_clocks $::env(CLOCK_PORT)] -max $spi_clk_setup_dela
 set_output_delay -clock [get_clocks $::env(CLOCK_PORT)] -min 1 {uo_out}
 set_output_delay -clock [get_clocks $::env(CLOCK_PORT)] -max 1 {uo_out}
 
-# User peripheral SDC files
-read_sdc src/user_peripherals/pwl_synth/pwl_synth.sdc
+# (The TinyQV SoC's "read_sdc src/user_peripherals/pwl_synth/pwl_synth.sdc" is
+#  removed: D_chip has no such peripheral and STA fails if the file is missing.)
